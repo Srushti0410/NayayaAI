@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Sora:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>NyayaAI - Login</title>
+</head>
+
+<body>
+  <nav class="nav">
+    <a class="logo" href="home.html">
+      <div class="logo-mark">
+        <svg viewBox="0 0 17 17" fill="none" stroke="#c4973f" stroke-width="1.7">
+          <path d="M2 13l2.5-7.5L8.5 10l4-4.5L15 13H2z" />
+          <circle cx="2.5" cy="5" r="1.4" fill="#c4973f" stroke="none" />
+          <circle cx="8.5" cy="3" r="1.4" fill="#c4973f" stroke="none" />
+          <circle cx="14.5" cy="5" r="1.4" fill="#c4973f" stroke="none" />
+        </svg>
+      </div>
+      Nyaya<em>AI</em>
+    </a>
+    <div class="nav-links">
+      <a id="nl-home" href="home.html">Home</a>
+      <a id="nl-chat-page" href="chat.html">AI Consult</a>
+      <a id="nl-list-page" href="lawyers.html">Find Lawyers</a>
+      <a id="nl-login" href="login.html">Login</a>
+    </div>
+    <button class="nav-cta" onclick="window.location.href='chat.html'">Start Free Consult</button>
+  </nav>
+
+  <div class="page active" id="auth-page">
+    <section class="auth-shell">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <h1 class="auth-title">Welcome to NyayaAI</h1>
+        <p class="auth-sub">Sign in to continue your legal consultation journey or create a new account in seconds.</p>
+
+        <!-- Role Toggle -->
+        <div class="role-toggle" id="role-toggle" role="group" aria-label="Select your role">
+          <button id="role-client" class="role-btn active" type="button" onclick="switchRole('client')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Client
+          </button>
+          <button id="role-lawyer" class="role-btn" type="button" onclick="switchRole('lawyer')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Lawyer
+          </button>
+        </div>
+
+
+
+        <form id="signin-form" class="auth-form" onsubmit="handleSignIn(event)">
+          <label class="auth-label" for="signin-email">Email Address</label>
+          <input id="signin-email" class="auth-input" type="email" required placeholder="you@example.com">
+
+          <label class="auth-label" for="signin-password">Password</label>
+          <input id="signin-password" class="auth-input" type="password" required minlength="6"
+            placeholder="Enter your password">
+
+          <button class="btn-primary auth-btn" type="submit">Sign In</button>
+          <p class="auth-footer">Don't have an account? <a href="#" onclick="switchAuth('signup'); return false;">Sign Up</a></p>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleSignUp(event)">
+          <label class="auth-label" for="signup-name">Full Name</label>
+          <input id="signup-name" class="auth-input" type="text" required placeholder="Your full name">
+
+          <label class="auth-label" for="signup-email">Email Address</label>
+          <input id="signup-email" class="auth-input" type="email" required placeholder="you@example.com">
+
+          <label class="auth-label" for="signup-password">Password</label>
+          <input id="signup-password" class="auth-input" type="password" required minlength="6"
+            placeholder="Create a strong password">
+
+          <button class="btn-primary auth-btn" type="submit">Create Account</button>
+          <p class="auth-footer">Already have an account? <a href="#" onclick="switchAuth('signin'); return false;">Sign In</a></p>
+        </form>
+
+        <p id="auth-message" class="auth-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    let currentRole = localStorage.getItem('nyayaRole') || 'client';
+    function switchRole(role) {
+      currentRole = role;
+      localStorage.setItem('nyayaRole', role);
+      document.getElementById('role-client').classList.toggle('active', role === 'client');
+      document.getElementById('role-lawyer').classList.toggle('active', role === 'lawyer');
+      const sub = document.querySelector('.auth-sub');
+      if (sub) {
+        sub.textContent = role === 'lawyer'
+          ? 'Sign in to manage your practice, appointments and client consultations.'
+          : 'Sign in to continue your legal consultation journey or create a new account in seconds.';
+      }
+    }
+    // Init role on load
+    document.addEventListener('DOMContentLoaded', function() {
+      switchRole(currentRole);
+    });
+    // Override redirect after sign-in for lawyers
+    const _origHandleSignIn = window.handleSignIn;
+    window.handleSignIn = async function(event) {
+      // Temporarily patch redirect
+      if (currentRole === 'lawyer') {
+        event.preventDefault();
+        const email = document.getElementById('signin-email')?.value.trim();
+        const password = document.getElementById('signin-password')?.value;
+        const message = document.getElementById('auth-message');
+        const form = document.getElementById('signin-form');
+        const submitBtn = form?.querySelector('button[type="submit"]');
+        if (!email || !password) { message.textContent = 'Please enter both email and password.'; return; }
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Signing in...'; }
+        try {
+          const API_BASE = window.NYAYA_API_BASE || 'https://nyaya-ai-hiaj.onrender.com';
+          const response = await fetch(API_BASE + '/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, password}) });
+          const data = await response.json().catch(() => null);
+          const user = data?.user || { email, name: email.split('@')[0] };
+          localStorage.setItem('nyayaUser', JSON.stringify(user));
+          localStorage.setItem('nyayaLawyer', JSON.stringify({ name: 'Adv. ' + (user.name || email.split('@')[0]), email }));
+          if (message) { message.textContent = 'Signed in as lawyer. Redirecting...'; message.classList.add('success'); }
+          setTimeout(() => { window.location.href = 'lawyer/lawyer-dashboard.html'; }, 900);
+        } catch(e) {
+          if (message) { message.textContent = 'Signing in as lawyer (demo mode)...'; message.classList.add('success'); }
+          localStorage.setItem('nyayaLawyer', JSON.stringify({ name: 'Adv. ' + email.split('@')[0], email }));
+          setTimeout(() => { window.location.href = 'lawyer/lawyer-dashboard.html'; }, 900);
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Sign In'; }
+        }
+      } else {
+        return _origHandleSignIn ? _origHandleSignIn(event) : undefined;
+      }
+    };
+
+    // Override handleSignUp for lawyer role — capture name and redirect to dashboard
+    const _origHandleSignUp = window.handleSignUp;
+    window.handleSignUp = async function(event) {
+      if (currentRole === 'lawyer') {
+        event.preventDefault();
+        const name = document.getElementById('signup-name')?.value.trim();
+        const email = document.getElementById('signup-email')?.value.trim();
+        const password = document.getElementById('signup-password')?.value;
+        const message = document.getElementById('auth-message');
+        const form = document.getElementById('signup-form');
+        const submitBtn = form?.querySelector('button[type="submit"]');
+
+        if (!name || !email || !password) {
+          if (message) message.textContent = 'Please fill all fields to create your account.';
+          return;
+        }
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Creating...'; }
+
+        // Build initials from the entered name
+        const initials = name.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+
+        // Store lawyer profile with the actual signup name
+        const lawyerData = { name: 'Adv. ' + name, email, initials };
+
+        try {
+          const API_BASE = window.NYAYA_API_BASE || 'https://nyaya-ai-hiaj.onrender.com';
+          const response = await fetch(API_BASE + '/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+          });
+          const data = await response.json().catch(() => null);
+          const user = data?.user || { name, email };
+          localStorage.setItem('nyayaUser', JSON.stringify(user));
+        } catch (e) {
+          // Backend unavailable — continue in demo mode with the entered name
+        }
+
+        localStorage.setItem('nyayaLawyer', JSON.stringify(lawyerData));
+        localStorage.setItem('nyayaRole', 'lawyer');
+
+        if (message) { message.textContent = 'Account created! Setting up your dashboard...'; message.classList.add('success'); }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Create Account'; }
+        setTimeout(() => { window.location.href = 'lawyer/lawyer-dashboard.html'; }, 900);
+      } else {
+        return _origHandleSignUp ? _origHandleSignUp(event) : undefined;
+      }
+    };
+  </script>
+</body>
+
+</html>
