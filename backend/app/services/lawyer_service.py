@@ -184,5 +184,15 @@ def recommend_lawyers(query: str, issue_type: str | None = None) -> list[dict]:
         )
 
         return [_normalize_lawyer(lawyer) for lawyer in lawyers[:3]]
-    except PyMongoError as exc:
-        raise RuntimeError(f"Database error while recommending lawyers: {exc}") from exc
+    except Exception:
+        # MongoDB unavailable — use built-in fallback lawyers
+        fallback = sorted(
+            FALLBACK_LAWYERS,
+            key=lambda lawyer: (
+                _score_lawyer_match(query, case_type, lawyer),
+                float(lawyer.get("rating", 0)),
+                int(lawyer.get("experience", 0)),
+            ),
+            reverse=True,
+        )
+        return [_normalize_lawyer(lawyer) for lawyer in fallback[:3]]

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,312 +8,673 @@
   <meta name="description" content="Lawyer dashboard for NyayaAI — manage appointments, inquiries, and earnings.">
   <link rel="stylesheet" href="lawyer.css">
 </head>
+
 <body>
-<div class="ld-wrap">
+  <div class="ld-wrap">
 
-  <!-- SIDEBAR -->
-  <aside class="ld-sidebar" id="sidebar">
-    <div class="sidebar-head">
-      <a class="logo" href="../home.html">
-        <div class="logo-mark">
-          <svg viewBox="0 0 17 17" fill="none" stroke="#c4973f" stroke-width="1.7">
-            <path d="M2 13l2.5-7.5L8.5 10l4-4.5L15 13H2z"/>
-            <circle cx="2.5" cy="5" r="1.4" fill="#c4973f" stroke="none"/>
-            <circle cx="8.5" cy="3" r="1.4" fill="#c4973f" stroke="none"/>
-            <circle cx="14.5" cy="5" r="1.4" fill="#c4973f" stroke="none"/>
+    <!-- SIDEBAR -->
+    <aside class="ld-sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a class="logo" href="../home.html">
+          <div class="logo-mark">
+            <svg viewBox="0 0 17 17" fill="none" stroke="#c4973f" stroke-width="1.7">
+              <path d="M2 13l2.5-7.5L8.5 10l4-4.5L15 13H2z" />
+              <circle cx="2.5" cy="5" r="1.4" fill="#c4973f" stroke="none" />
+              <circle cx="8.5" cy="3" r="1.4" fill="#c4973f" stroke="none" />
+              <circle cx="14.5" cy="5" r="1.4" fill="#c4973f" stroke="none" />
+            </svg>
+          </div>
+          Nyaya<em>AI</em>
+        </a>
+        <div class="sidebar-role"><span class="sidebar-role-dot"></span>Lawyer Portal</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sn-label">Main</div>
+        <a class="sn-link active" href="lawyer-dashboard.html">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
           </svg>
-        </div>
-        Nyaya<em>AI</em>
-      </a>
-      <div class="sidebar-role"><span class="sidebar-role-dot"></span>Lawyer Portal</div>
-    </div>
+          Dashboard
+        </a>
+        <a class="sn-link" href="lawyer-profile.html">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg>
+          My Profile
+        </a>
 
-    <nav class="sidebar-nav">
-      <div class="sn-label">Main</div>
-      <a class="sn-link active" href="lawyer-dashboard.html">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        Dashboard
-      </a>
-      <a class="sn-link" href="lawyer-profile.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        My Profile
-      </a>
+        <div class="sn-label">Clients</div>
+        <a class="sn-link" href="lawyer-messages.html" id="sn-messages">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+          </svg>
+          Messages
+          <span class="sn-badge">3</span>
+        </a>
+        <a class="sn-link" href="lawyer-appointments.html">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          Appointments
+        </a>
 
-      <div class="sn-label">Clients</div>
-      <a class="sn-link" href="lawyer-messages.html" id="sn-messages">
-        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-        Messages
-        <span class="sn-badge">3</span>
-      </a>
-      <a class="sn-link" href="lawyer-appointments.html">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        Appointments
-      </a>
+        <div class="sn-label">Finance</div>
+        <a class="sn-link" href="lawyer-earnings.html">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+          </svg>
+          Earnings
+        </a>
 
-      <div class="sn-label">Finance</div>
-      <a class="sn-link" href="lawyer-earnings.html">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-        Earnings
-      </a>
+        <div class="sn-label">Tools</div>
+        <a class="sn-link" href="../chat.html">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4l3 3" />
+          </svg>
+          AI Research
+        </a>
+      </nav>
 
-      <div class="sn-label">Tools</div>
-      <a class="sn-link" href="../chat.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        AI Research
-      </a>
-    </nav>
-
-    <div class="sidebar-footer">
-      <a class="sn-link danger" href="../login.html" id="lawyer-logout-btn">
-        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        Logout
-      </a>
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="ld-main">
-    <div class="ld-topbar">
-      <div class="ld-topbar-left">
-        <div class="ld-page-title">Dashboard</div>
-        <div class="ld-page-sub" id="dash-date">Sunday, 27 April 2026</div>
+      <div class="sidebar-footer">
+        <a class="sn-link danger" href="../login.html" id="lawyer-logout-btn">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Logout
+        </a>
       </div>
-      <div class="ld-topbar-right">
-        <button class="topbar-notif" title="Notifications" onclick="window.location.href='lawyer-appointments.html'">
-          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-          <span class="notif-dot"></span>
-        </button>
-        <div class="topbar-avatar" id="topbar-av" title="My Profile" onclick="window.location.href='lawyer-profile.html'">AK</div>
-      </div>
-    </div>
+    </aside>
 
-    <div class="ld-body">
-
-      <!-- GREETING -->
-      <div style="margin-bottom:22px;">
-        <div class="eyebrow">Welcome Back</div>
-        <h1 style="font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;color:var(--navy);" id="dash-greeting">Good morning, Adv. Anika</h1>
-        <p style="font-size:.84rem;color:var(--muted);margin-top:4px;">Here's what's happening with your practice today.</p>
-      </div>
-
-      <!-- STAT CARDS -->
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-          <div class="sc-label">Total Consultations</div>
-          <div class="sc-value">284</div>
-          <div class="sc-trend up">↑ 12 this month</div>
+    <!-- MAIN -->
+    <main class="ld-main">
+      <div class="ld-topbar">
+        <div class="ld-topbar-left">
+          <div class="ld-page-title">Dashboard</div>
+          <div class="ld-page-sub" id="dash-date">Sunday, 27 April 2026</div>
         </div>
-        <div class="stat-card">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-          <div class="sc-label">Earnings This Month</div>
-          <div class="sc-value">₹86k</div>
-          <div class="sc-trend up">↑ 18% vs last month</div>
-        </div>
-        <div class="stat-card">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          <div class="sc-label">Average Rating</div>
-          <div class="sc-value">4.9</div>
-          <div class="sc-sub">142 verified reviews</div>
-        </div>
-        <div class="stat-card">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <div class="sc-label">Pending Tasks</div>
-          <div class="sc-value">7</div>
-          <div class="sc-sub">3 urgent</div>
+        <div class="ld-topbar-right">
+          <button class="topbar-notif" title="Notifications" onclick="window.location.href='lawyer-appointments.html'">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 01-3.46 0" />
+            </svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="topbar-avatar" id="topbar-av" title="My Profile"
+            onclick="window.location.href='lawyer-profile.html'">AK</div>
         </div>
       </div>
 
-      <!-- TWO COLUMN -->
-      <div style="display:grid;grid-template-columns:1fr 380px;gap:20px;margin-bottom:20px;">
+      <div class="ld-body">
 
-        <!-- TODAY'S APPOINTMENTS -->
+        <!-- GREETING -->
+        <div style="margin-bottom:22px;">
+          <div class="eyebrow">Welcome Back</div>
+          <h1 style="font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;color:var(--navy);"
+            id="dash-greeting">Good morning, Adv. Anika</h1>
+          <p style="font-size:.84rem;color:var(--muted);margin-top:4px;">Here's what's happening with your practice
+            today.</p>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="sc-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+              </svg></div>
+            <div class="sc-label">Total Consultations</div>
+            <div class="sc-value">284</div>
+            <div class="sc-trend up">↑ 12 this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon"><svg viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+              </svg></div>
+            <div class="sc-label">Earnings This Month</div>
+            <div class="sc-value">₹86k</div>
+            <div class="sc-trend up">↑ 18% vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon"><svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg></div>
+            <div class="sc-label">Average Rating</div>
+            <div class="sc-value">4.9</div>
+            <div class="sc-sub">142 verified reviews</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg></div>
+            <div class="sc-label">Pending Tasks</div>
+            <div class="sc-value">7</div>
+            <div class="sc-sub">3 urgent</div>
+          </div>
+        </div>
+
+        <!-- TWO COLUMN -->
+        <div style="display:grid;grid-template-columns:1fr 380px;gap:20px;margin-bottom:20px;">
+
+          <!-- TODAY'S APPOINTMENTS -->
+          <div class="ld-card">
+            <div class="sec-head">
+              <div class="sec-title">Today's Appointments</div>
+              <a class="sec-link" href="lawyer-appointments.html">View All →</a>
+            </div>
+
+            <div class="appt-card">
+              <div class="appt-time-block">
+                <div class="appt-hour">10:00</div>
+                <div class="appt-period">AM</div>
+              </div>
+              <div class="appt-divider"></div>
+              <div class="ld-avatar" style="background:linear-gradient(135deg,#1a3a2e,#2d6a4f);font-size:.8rem;">RK
+              </div>
+              <div class="appt-info">
+                <div class="appt-name">Rahul Khanna</div>
+                <div class="appt-meta">Property Dispute · Video Call · 60 min</div>
+              </div>
+              <span class="badge badge-green">Confirmed</span>
+            </div>
+
+            <div class="appt-card">
+              <div class="appt-time-block">
+                <div class="appt-hour">12:30</div>
+                <div class="appt-period">PM</div>
+              </div>
+              <div class="appt-divider"></div>
+              <div class="ld-avatar" style="background:linear-gradient(135deg,#2a1a3a,#5a2d8a);font-size:.8rem;">SM
+              </div>
+              <div class="appt-info">
+                <div class="appt-name">Sunita Mehta</div>
+                <div class="appt-meta">Tenant Rights · Chat · 45 min</div>
+              </div>
+              <span class="badge badge-gold">Upcoming</span>
+            </div>
+
+            <div class="appt-card">
+              <div class="appt-time-block">
+                <div class="appt-hour">3:00</div>
+                <div class="appt-period">PM</div>
+              </div>
+              <div class="appt-divider"></div>
+              <div class="ld-avatar" style="background:linear-gradient(135deg,#2e2a1a,#8a6a1c);font-size:.8rem;">AP
+              </div>
+              <div class="appt-info">
+                <div class="appt-name">Anuj Patil</div>
+                <div class="appt-meta">Civil Case · Video Call · 30 min</div>
+              </div>
+              <span class="badge badge-navy">Pending</span>
+            </div>
+
+            <div style="text-align:center;padding-top:14px;">
+              <button class="btn-ghost btn-sm" onclick="window.location.href='lawyer-appointments.html'">Manage
+                Schedule</button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <div class="ld-card">
+            <div class="sec-head">
+              <div class="sec-title">Notifications</div>
+              <span class="badge badge-red" style="font-size:.6rem;">5 New</span>
+            </div>
+
+            <div class="notif-item notif-unread">
+              <div class="notif-icon gold"><svg viewBox="0 0 24 24">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                </svg></div>
+              <div>
+                <div class="notif-text">New inquiry from Priya Nair — Labour dispute</div>
+                <div class="notif-time">5 minutes ago</div>
+              </div>
+            </div>
+            <div class="notif-item notif-unread">
+              <div class="notif-icon green"><svg viewBox="0 0 24 24">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg></div>
+              <div>
+                <div class="notif-text">Rahul Khanna confirmed 10:00 AM appointment</div>
+                <div class="notif-time">32 minutes ago</div>
+              </div>
+            </div>
+            <div class="notif-item notif-unread">
+              <div class="notif-icon gold"><svg viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></div>
+              <div>
+                <div class="notif-text">New 5★ review from verified client</div>
+                <div class="notif-time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon navy"><svg viewBox="0 0 24 24">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+                </svg></div>
+              <div>
+                <div class="notif-text">Payment of ₹3,000 received from Suresh P.</div>
+                <div class="notif-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon red"><svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg></div>
+              <div>
+                <div class="notif-text">Reminder: Update your availability for May</div>
+                <div class="notif-time">Yesterday</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ASSIGNED CASES FROM BACKEND -->
+        <div class="ld-card" style="margin-bottom:20px;">
+          <div class="sec-head">
+            <div class="sec-title">Assigned Cases</div>
+            <span class="badge badge-gold" id="cases-count-badge" style="font-size:.6rem;"></span>
+          </div>
+          <div id="cases-from-db">
+            <div style="text-align:center;padding:24px;color:var(--muted);font-size:.82rem;">Loading cases...</div>
+          </div>
+        </div>
+
+        <!-- PENDING INQUIRIES -->
         <div class="ld-card">
           <div class="sec-head">
-            <div class="sec-title">Today's Appointments</div>
-            <a class="sec-link" href="lawyer-appointments.html">View All →</a>
+            <div class="sec-title">Pending Client Inquiries</div>
+            <a class="sec-link" href="lawyer-messages.html">View All →</a>
           </div>
 
-          <div class="appt-card">
-            <div class="appt-time-block">
-              <div class="appt-hour">10:00</div>
-              <div class="appt-period">AM</div>
+          <div class="inq-card">
+            <div class="ld-avatar" style="background:linear-gradient(135deg,#1a3a2e,#2d6a4f);">PN</div>
+            <div class="inq-body">
+              <div class="inq-name">Priya Nair <span class="badge badge-gold"
+                  style="margin-left:6px;font-size:.6rem;">New</span></div>
+              <div class="inq-issue">Labour dispute — wrongful termination from IT company after 4 years. Seeking
+                immediate advice on FIR and severance.</div>
+              <div class="inq-time">Received 5 min ago</div>
             </div>
-            <div class="appt-divider"></div>
-            <div class="ld-avatar" style="background:linear-gradient(135deg,#1a3a2e,#2d6a4f);font-size:.8rem;">RK</div>
-            <div class="appt-info">
-              <div class="appt-name">Rahul Khanna</div>
-              <div class="appt-meta">Property Dispute · Video Call · 60 min</div>
+            <div class="inq-actions">
+              <button class="btn-primary btn-sm"
+                onclick="showToast('Accepted — Priya Nair added to messages','success')">Accept</button>
+              <button class="btn-danger" onclick="showToast('Inquiry declined')">Decline</button>
             </div>
-            <span class="badge badge-green">Confirmed</span>
           </div>
 
-          <div class="appt-card">
-            <div class="appt-time-block">
-              <div class="appt-hour">12:30</div>
-              <div class="appt-period">PM</div>
+          <div class="inq-card">
+            <div class="ld-avatar" style="background:linear-gradient(135deg,#1a2e3a,#1c6a8b);">VT</div>
+            <div class="inq-body">
+              <div class="inq-name">Vijay Tiwari</div>
+              <div class="inq-issue">Property boundary dispute with neighbour. Municipal records unclear. Wants to
+                explore legal notice and injunction.</div>
+              <div class="inq-time">Received 1 hour ago</div>
             </div>
-            <div class="appt-divider"></div>
-            <div class="ld-avatar" style="background:linear-gradient(135deg,#2a1a3a,#5a2d8a);font-size:.8rem;">SM</div>
-            <div class="appt-info">
-              <div class="appt-name">Sunita Mehta</div>
-              <div class="appt-meta">Tenant Rights · Chat · 45 min</div>
+            <div class="inq-actions">
+              <button class="btn-primary btn-sm"
+                onclick="showToast('Accepted — Vijay Tiwari added to messages','success')">Accept</button>
+              <button class="btn-danger" onclick="showToast('Inquiry declined')">Decline</button>
             </div>
-            <span class="badge badge-gold">Upcoming</span>
           </div>
 
-          <div class="appt-card">
-            <div class="appt-time-block">
-              <div class="appt-hour">3:00</div>
-              <div class="appt-period">PM</div>
+          <div class="inq-card">
+            <div class="ld-avatar" style="background:linear-gradient(135deg,#2a1a3a,#5a2d8a);">LG</div>
+            <div class="inq-body">
+              <div class="inq-name">Lakshmi Gupta</div>
+              <div class="inq-issue">Divorce proceedings — mutual consent. Both parties agree but need legal drafting
+                for settlement and child custody arrangement.</div>
+              <div class="inq-time">Received 3 hours ago</div>
             </div>
-            <div class="appt-divider"></div>
-            <div class="ld-avatar" style="background:linear-gradient(135deg,#2e2a1a,#8a6a1c);font-size:.8rem;">AP</div>
-            <div class="appt-info">
-              <div class="appt-name">Anuj Patil</div>
-              <div class="appt-meta">Civil Case · Video Call · 30 min</div>
-            </div>
-            <span class="badge badge-navy">Pending</span>
-          </div>
-
-          <div style="text-align:center;padding-top:14px;">
-            <button class="btn-ghost btn-sm" onclick="window.location.href='lawyer-appointments.html'">Manage Schedule</button>
-          </div>
-        </div>
-
-        <!-- NOTIFICATIONS -->
-        <div class="ld-card">
-          <div class="sec-head">
-            <div class="sec-title">Notifications</div>
-            <span class="badge badge-red" style="font-size:.6rem;">5 New</span>
-          </div>
-
-          <div class="notif-item notif-unread">
-            <div class="notif-icon gold"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-            <div>
-              <div class="notif-text">New inquiry from Priya Nair — Labour dispute</div>
-              <div class="notif-time">5 minutes ago</div>
-            </div>
-          </div>
-          <div class="notif-item notif-unread">
-            <div class="notif-icon green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-            <div>
-              <div class="notif-text">Rahul Khanna confirmed 10:00 AM appointment</div>
-              <div class="notif-time">32 minutes ago</div>
-            </div>
-          </div>
-          <div class="notif-item notif-unread">
-            <div class="notif-icon gold"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-            <div>
-              <div class="notif-text">New 5★ review from verified client</div>
-              <div class="notif-time">2 hours ago</div>
-            </div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-icon navy"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-            <div>
-              <div class="notif-text">Payment of ₹3,000 received from Suresh P.</div>
-              <div class="notif-time">Yesterday</div>
-            </div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-icon red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-            <div>
-              <div class="notif-text">Reminder: Update your availability for May</div>
-              <div class="notif-time">Yesterday</div>
+            <div class="inq-actions">
+              <button class="btn-primary btn-sm"
+                onclick="showToast('Accepted — Lakshmi Gupta added to messages','success')">Accept</button>
+              <button class="btn-danger" onclick="showToast('Inquiry declined')">Decline</button>
             </div>
           </div>
         </div>
 
+      </div><!-- /ld-body -->
+    </main>
+  </div>
+
+  <!-- CASE SUMMARY MODAL -->
+  <div id="case-modal"
+    style="display:none;position:fixed;inset:0;background:rgba(15,15,36,.55);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+    <div
+      style="background:var(--bg);border-radius:16px;border:1px solid var(--border);width:90%;max-width:700px;max-height:85vh;overflow-y:auto;box-shadow:0 30px 80px rgba(15,15,36,.3);">
+      <div
+        style="padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);z-index:1;">
+        <div style="font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--navy);">Case
+          Summary</div>
+        <button onclick="document.getElementById('case-modal').style.display='none'"
+          style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted);">✕</button>
       </div>
-
-      <!-- PENDING INQUIRIES -->
-      <div class="ld-card">
-        <div class="sec-head">
-          <div class="sec-title">Pending Client Inquiries</div>
-          <a class="sec-link" href="lawyer-messages.html">View All →</a>
-        </div>
-
-        <div class="inq-card">
-          <div class="ld-avatar" style="background:linear-gradient(135deg,#1a3a2e,#2d6a4f);">PN</div>
-          <div class="inq-body">
-            <div class="inq-name">Priya Nair <span class="badge badge-gold" style="margin-left:6px;font-size:.6rem;">New</span></div>
-            <div class="inq-issue">Labour dispute — wrongful termination from IT company after 4 years. Seeking immediate advice on FIR and severance.</div>
-            <div class="inq-time">Received 5 min ago</div>
-          </div>
-          <div class="inq-actions">
-            <button class="btn-primary btn-sm" onclick="showToast('Accepted — Priya Nair added to messages','success')">Accept</button>
-            <button class="btn-danger" onclick="showToast('Inquiry declined')">Decline</button>
-          </div>
-        </div>
-
-        <div class="inq-card">
-          <div class="ld-avatar" style="background:linear-gradient(135deg,#1a2e3a,#1c6a8b);">VT</div>
-          <div class="inq-body">
-            <div class="inq-name">Vijay Tiwari</div>
-            <div class="inq-issue">Property boundary dispute with neighbour. Municipal records unclear. Wants to explore legal notice and injunction.</div>
-            <div class="inq-time">Received 1 hour ago</div>
-          </div>
-          <div class="inq-actions">
-            <button class="btn-primary btn-sm" onclick="showToast('Accepted — Vijay Tiwari added to messages','success')">Accept</button>
-            <button class="btn-danger" onclick="showToast('Inquiry declined')">Decline</button>
-          </div>
-        </div>
-
-        <div class="inq-card">
-          <div class="ld-avatar" style="background:linear-gradient(135deg,#2a1a3a,#5a2d8a);">LG</div>
-          <div class="inq-body">
-            <div class="inq-name">Lakshmi Gupta</div>
-            <div class="inq-issue">Divorce proceedings — mutual consent. Both parties agree but need legal drafting for settlement and child custody arrangement.</div>
-            <div class="inq-time">Received 3 hours ago</div>
-          </div>
-          <div class="inq-actions">
-            <button class="btn-primary btn-sm" onclick="showToast('Accepted — Lakshmi Gupta added to messages','success')">Accept</button>
-            <button class="btn-danger" onclick="showToast('Inquiry declined')">Decline</button>
-          </div>
-        </div>
+      <div id="case-modal-body" style="padding:22px 24px;"></div>
+      <div style="padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;">
+        <button id="accept-case-btn" class="btn-primary btn-sm" style="display:none;" onclick="acceptCurrentCase()">✅
+          Accept Case</button>
+        <button id="msg-client-btn" class="btn-primary btn-sm"
+          style="display:none;background:#2d6a4f;border-color:#2d6a4f;">💬 Message Client</button>
+        <button class="btn-ghost btn-sm"
+          onclick="document.getElementById('case-modal').style.display='none'">Close</button>
       </div>
+    </div>
+  </div>
 
-    </div><!-- /ld-body -->
-  </main>
-</div>
+  <div class="ld-toast" id="toast"></div>
 
-<div class="ld-toast" id="toast"></div>
+  <script>
+    const NODE_API = 'http://localhost:5001/api';
+    let currentAssignmentId = null;
 
-<script>
-  function showToast(msg, type) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.className = 'ld-toast show' + (type ? ' ' + type : '');
-    setTimeout(() => { t.className = 'ld-toast'; }, 3000);
-  }
-
-  // Set greeting based on time
-  (function() {
-    const h = new Date().getHours();
-    const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-    const stored = JSON.parse(localStorage.getItem('nyayaLawyer') || '{}');
-    const name = stored.name || 'Adv. Anika';
-    document.getElementById('dash-greeting').textContent = greet + ', ' + name;
-
-    const av = document.getElementById('topbar-av');
-    if (av) {
-      const parts = name.replace('Adv. ', '').trim().split(' ');
-      av.textContent = stored.initials || parts.map(p => p[0]).join('').slice(0, 2).toUpperCase();
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'ld-toast show' + (type ? ' ' + type : '');
+      setTimeout(() => { t.className = 'ld-toast'; }, 3000);
     }
 
-    const now = new Date();
-    document.getElementById('dash-date').textContent = now.toLocaleDateString('en-IN', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    });
-  })();
+    // ── Auth guard ──
+    const authToken = localStorage.getItem('authToken');
+    if (!authToken) { window.location.href = '../login.html'; }
 
-  document.getElementById('lawyer-logout-btn').addEventListener('click', function(e) {
-    e.preventDefault();
-    localStorage.removeItem('nyayaLawyer');
-    localStorage.setItem('nyayaRole', 'client');
-    window.location.href = '../login.html';
-  });
-</script>
+    // ── Load assigned cases from backend ──
+    async function loadCases() {
+      const casesContainer = document.getElementById('cases-from-db');
+      if (!casesContainer) return;
+      try {
+        const res = await fetch(NODE_API + '/lawyer/cases?limit=10', {
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        if (!res.ok) throw new Error('not a lawyer account or not logged in');
+        const data = await res.json();
+        const cases = data.cases || [];
+
+        if (cases.length === 0) {
+          casesContainer.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>No cases assigned yet. Once a client assigns you to their case, it will appear here.</p></div>';
+          return;
+        }
+
+        const urgencyColor = { low: '#2d6a4f', medium: '#c4973f', high: '#8c1f1f', critical: '#6b21a8' };
+        const statusBadge = { assigned: 'badge-gold', in_progress: 'badge-green', closed: 'badge-navy' };
+
+        casesContainer.innerHTML = cases.map(c => {
+          const cs = c.caseSummary;
+          const clientName = cs?.clientDetails?.name || 'Client';
+          const initials = clientName.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+          const urgency = cs?.urgencyLevel || 'medium';
+          const status = c.status || 'assigned';
+          return `
+            <div class="inq-card" style="cursor:pointer;" onclick="viewCase('${cs?.caseId}','${c.assignmentId}','${status}')">
+              <div class="ld-avatar" style="background:linear-gradient(135deg,#1a3a2e,#2d6a4f);">${initials}</div>
+              <div class="inq-body">
+                <div class="inq-name">${clientName}
+                  <span class="badge ${statusBadge[status] || 'badge-navy'}" style="margin-left:6px;font-size:.6rem;">${status.replace('_', ' ').toUpperCase()}</span>
+                  ${status === 'assigned' ? '<span class="badge badge-red" style="margin-left:4px;font-size:.6rem;">Action Required</span>' : ''}
+                </div>
+                <div class="inq-issue">${cs?.caseType || 'Legal Case'} · Urgency: <strong style="color:${urgencyColor[urgency]}">${urgency.toUpperCase()}</strong></div>
+                <div class="inq-time">Assigned ${new Date(c.assignedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+              </div>
+              <div class="inq-actions">
+                <button class="btn-primary btn-sm" onclick="event.stopPropagation();viewCase('${cs?.caseId}','${c.assignmentId}','${status}')">View Summary</button>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (e) {
+        casesContainer.innerHTML = '<div style="padding:16px;font-size:.82rem;color:var(--muted);">Could not load cases — ' + e.message + '</div>';
+      }
+    }
+
+    async function viewCase(caseId, assignmentId, status) {
+      currentAssignmentId = assignmentId;
+      const modal = document.getElementById('case-modal');
+      const body = document.getElementById('case-modal-body');
+      const acceptBtn = document.getElementById('accept-case-btn');
+      const msgBtn = document.getElementById('msg-client-btn');
+      body.innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);">Loading case summary...</div>';
+      modal.style.display = 'flex';
+      acceptBtn.style.display = status === 'assigned' ? 'inline-flex' : 'none';
+      if (msgBtn) msgBtn.style.display = 'none'; // hide until we have chatId
+
+      try {
+        const res = await fetch(NODE_API + '/lawyer/case/' + caseId, {
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        if (!res.ok) throw new Error('Failed to load case');
+        const data = await res.json();
+        const cs = data.caseSummary;
+
+        // Show "Message Client" button now that we have the chatId
+        const msgBtn = document.getElementById('msg-client-btn');
+        if (msgBtn && cs.chatId) {
+          const clientName = cs.clientDetails?.name || 'Client';
+          msgBtn.style.display = 'inline-flex';
+          msgBtn.onclick = () => {
+            document.getElementById('case-modal').style.display = 'none';
+            openClientChat(cs.chatId, clientName);
+          };
+        }
+
+        const urgencyColor = { low: '#2d6a4f', medium: '#c4973f', high: '#8c1f1f', critical: '#6b21a8' };
+
+        if (cs.formattedSummaryText) {
+          body.innerHTML = `
+            <pre style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-wrap:break-word;max-height:400px;overflow-y:auto;">${escHtml(cs.formattedSummaryText)}</pre>
+            ${cs.chatHistory?.length ? '<div style="margin-top:20px;"><div style="font-family:\'Libre Baskerville\',serif;font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:12px;">Chat History</div>' + cs.chatHistory.map(m => `<div style="margin-bottom:10px;"><strong style="font-size:.72rem;text-transform:uppercase;color:var(--muted);">${m.sender}</strong><div style="background:${m.sender === 'user' ? 'var(--navy)' : 'var(--white)'};color:${m.sender === 'user' ? '#e6e1d5' : 'var(--ink)'};padding:10px 14px;border-radius:10px;font-size:.82rem;line-height:1.55;margin-top:4px;border:1px solid var(--border);">${escHtml(m.messageText)}</div></div>`).join('') + '</div>' : ''}
+          `;
+        } else {
+          body.innerHTML = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+              <div><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Case Type</div><div style="font-size:.88rem;font-weight:600;color:var(--navy);">${cs.caseType || 'N/A'}</div></div>
+              <div><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Urgency</div><div style="font-size:.88rem;font-weight:700;color:${urgencyColor[cs.urgencyLevel] || '#c4973f'};">${(cs.urgencyLevel || 'medium').toUpperCase()}</div></div>
+              <div><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Client</div><div style="font-size:.88rem;color:var(--ink);">${cs.clientDetails?.name || 'N/A'}</div></div>
+              <div><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Contact</div><div style="font-size:.82rem;color:var(--muted);">${cs.clientDetails?.email || 'N/A'}</div></div>
+            </div>
+            <div style="margin-bottom:14px;"><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Facts of Case</div><div style="background:var(--bg2);border-radius:9px;padding:12px 14px;font-size:.82rem;color:var(--ink);line-height:1.6;">${cs.factsOfCase || 'Not provided'}</div></div>
+            <div style="margin-bottom:14px;"><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Legal Issues</div><div style="background:var(--bg2);border-radius:9px;padding:12px 14px;font-size:.82rem;color:var(--ink);line-height:1.6;">${Array.isArray(cs.legalIssues) ? cs.legalIssues.join(', ') : cs.legalIssues || 'Not provided'}</div></div>
+            <div style="margin-bottom:14px;"><div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Relief Sought</div><div style="background:var(--bg2);border-radius:9px;padding:12px 14px;font-size:.82rem;color:var(--ink);line-height:1.6;">${cs.reliefSought || 'Not provided'}</div></div>
+          `;
+        }
+      } catch (e) {
+        body.innerHTML = '<div style="padding:20px;color:var(--red);font-size:.85rem;">Failed to load case: ' + e.message + '</div>';
+      }
+    }
+
+    async function acceptCurrentCase() {
+      if (!currentAssignmentId) return;
+      const btn = document.getElementById('accept-case-btn');
+      btn.disabled = true; btn.textContent = 'Accepting...';
+      try {
+        const res = await fetch(NODE_API + '/lawyer/case/assignment/' + currentAssignmentId + '/accept', {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' }
+        });
+        if (!res.ok) throw new Error('Failed');
+        btn.style.display = 'none';
+        showToast('Case accepted — now in progress!', 'success');
+        loadCases(); // refresh list
+      } catch (e) {
+        btn.disabled = false; btn.textContent = '✅ Accept Case';
+        showToast('Could not accept case: ' + e.message);
+      }
+    }
+
+    function escHtml(t) {
+      return String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+    }
+    (function () {
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      const stored = JSON.parse(localStorage.getItem('nyayaLawyer') || '{}');
+      const name = stored.name || 'Adv. Anika';
+      document.getElementById('dash-greeting').textContent = greet + ', ' + name;
+
+      const av = document.getElementById('topbar-av');
+      if (av) {
+        const parts = name.replace('Adv. ', '').trim().split(' ');
+        av.textContent = stored.initials || parts.map(p => p[0]).join('').slice(0, 2).toUpperCase();
+      }
+
+      const now = new Date();
+      document.getElementById('dash-date').textContent = now.toLocaleDateString('en-IN', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+    })();
+
+    document.getElementById('lawyer-logout-btn').addEventListener('click', function (e) {
+      e.preventDefault();
+      localStorage.removeItem('nyayaLawyer');
+      localStorage.setItem('nyayaRole', 'client');
+      window.location.href = '../login.html';
+    });
+
+    // Load real cases on page load
+    loadCases();
+  </script>
+
+  <!-- ── Client chat panel ── -->
+  <div id="cc-overlay"
+    style="display:none;position:fixed;inset:0;background:rgba(15,15,36,.45);z-index:900;backdrop-filter:blur(3px);"
+    onclick="if(event.target===this)closeClientChat()">
+    <div
+      style="position:absolute;right:0;top:0;bottom:0;width:420px;max-width:100vw;background:#fff;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(15,15,36,.18);">
+      <div style="background:var(--navy);padding:16px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0;">
+        <div id="cc-av"
+          style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1a3a2e,#2d6a4f);display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-weight:700;font-size:.82rem;color:#fff;">
+          ?</div>
+        <div>
+          <div id="cc-name" style="color:#fff;font-size:.9rem;font-weight:600;">Client</div>
+          <div style="color:rgba(255,255,255,.45);font-size:.7rem;margin-top:1px;">Direct consultation</div>
+        </div>
+        <button onclick="closeClientChat()"
+          style="margin-left:auto;background:none;border:none;color:rgba(255,255,255,.6);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
+      </div>
+      <div id="cc-msgs" style="flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+        <div style="text-align:center;padding:20px;color:var(--muted);font-size:.82rem;">Loading messages...</div>
+      </div>
+      <div
+        style="padding:12px 16px;background:#fff;border-top:1px solid var(--border);display:flex;gap:9px;align-items:center;flex-shrink:0;">
+        <input type="text" id="cc-inp" placeholder="Type a message..." onkeypress="if(event.key==='Enter')ccSend()"
+          style="flex:1;border:1.5px solid #ddd7cc;border-radius:22px;padding:9px 16px;font-size:.84rem;font-family:'Sora',sans-serif;color:var(--ink);outline:none;background:#faf7f2;">
+        <button onclick="ccSend()"
+          style="width:38px;height:38px;background:var(--navy);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2">
+            <path d="M3 10l14-7-5 7 5 7-14-7z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CC_API = 'http://localhost:5001/api';
+    const CC_TOKEN = localStorage.getItem('authToken');
+    const CC_USER = JSON.parse(localStorage.getItem('nyayaLawyer') || '{}');
+    let _ccChatId = null;
+    let _ccPoll = null;
+
+    function openClientChat(chatId, clientName) {
+      _ccChatId = chatId;
+      const initials = clientName.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('cc-av').textContent = initials;
+      document.getElementById('cc-name').textContent = clientName;
+      document.getElementById('cc-overlay').style.display = 'block';
+      ccLoad();
+      _ccPoll = setInterval(ccLoad, 4000);
+    }
+
+    function closeClientChat() {
+      document.getElementById('cc-overlay').style.display = 'none';
+      clearInterval(_ccPoll); _ccChatId = null;
+    }
+
+    async function ccLoad() {
+      if (!_ccChatId || !CC_TOKEN) return;
+      try {
+        const res = await fetch(CC_API + '/chat/' + _ccChatId, { headers: { 'Authorization': 'Bearer ' + CC_TOKEN } });
+        if (!res.ok) return;
+        const data = await res.json();
+        ccRender(data.chat.messages || []);
+      } catch (e) { }
+    }
+
+    function ccRender(msgs) {
+      const area = document.getElementById('cc-msgs');
+      const wasBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 60;
+      const direct = msgs.filter(m => m.sender === 'user' || m.sender === 'lawyer');
+      if (!direct.length) { area.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);font-size:.82rem;">No messages yet. Send the first message!</div>'; return; }
+
+      area.innerHTML = '';
+      let lastDate = '';
+      const lawyerInit = (CC_USER.name || 'L').replace(/^Adv\.\s*/i, '').trim().split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+      const clientInit = document.getElementById('cc-av').textContent;
+
+      direct.forEach(m => {
+        const date = new Date(m.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        if (date !== lastDate) {
+          const d = document.createElement('div');
+          d.style.cssText = 'text-align:center;font-size:.65rem;color:var(--muted);margin:4px 0;';
+          d.textContent = date; area.appendChild(d); lastDate = date;
+        }
+        const isMine = m.sender === 'lawyer';
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:8px;max-width:80%;' + (isMine ? 'margin-left:auto;flex-direction:row-reverse;' : '');
+        const avStyle = isMine
+          ? 'background:var(--navy);color:var(--gold2);'
+          : 'background:linear-gradient(135deg,#1a3a2e,#2d6a4f);color:#fff;';
+        const bubbleStyle = isMine
+          ? 'background:var(--navy);color:#e6e1d5;border-bottom-right-radius:3px;'
+          : 'background:var(--bg);color:var(--ink);border:1px solid var(--border);border-bottom-left-radius:3px;';
+        const time = new Date(m.createdAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        row.innerHTML =
+          '<div style="width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;margin-top:2px;' + avStyle + '">' + (isMine ? lawyerInit : clientInit) + '</div>' +
+          '<div><div style="padding:9px 13px;border-radius:14px;font-size:.83rem;line-height:1.55;' + bubbleStyle + '">' + escCC(m.messageText) + '</div>' +
+          '<div style="font-size:.62rem;color:var(--muted);margin-top:2px;' + (isMine ? 'text-align:right;' : '') + '">' + time + '</div></div>';
+        area.appendChild(row);
+      });
+      if (wasBottom) area.scrollTop = area.scrollHeight;
+    }
+
+    async function ccSend() {
+      const inp = document.getElementById('cc-inp');
+      const text = inp.value.trim();
+      if (!text || !_ccChatId || !CC_TOKEN) return;
+      inp.value = '';
+      try {
+        await fetch(CC_API + '/chat/message', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + CC_TOKEN },
+          body: JSON.stringify({ chatId: _ccChatId, sender: 'lawyer', messageText: text })
+        });
+        ccLoad();
+      } catch (e) { }
+    }
+
+    function escCC(t) {
+      return String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+    }
+  </script>
 </body>
+
 </html>

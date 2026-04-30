@@ -7,7 +7,7 @@ app = FastAPI(title="NyayaAI Backend")
 
 allowed_origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "https://nyaya-ai.vercel.app,http://localhost:3000,http://127.0.0.1:5500"
+    "https://nyaya-ai.vercel.app,http://localhost:3000,http://127.0.0.1:5500,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5500"
 ).split(",")
 
 app.add_middleware(
