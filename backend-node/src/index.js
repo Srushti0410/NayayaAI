@@ -62,25 +62,36 @@ const PORT = process.env.PORT || 5000;
 
 // Sync database then start server
 const db = require('./models');
-db.sequelize.sync({ alter: true })
-  .then(() => {
-    console.log('✅ Database synced');
+
+async function startServer() {
+  try {
+    // Test connection first
+    await db.sequelize.authenticate();
+    console.log('✅ Database connection established');
+
+    // Sync tables (create if not exist)
+    await db.sequelize.sync({ force: false });
+    console.log('✅ Database tables synced');
+
     const server = app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
       console.log(`📧 Environment: ${process.env.NODE_ENV || 'development'}`);
     });
 
     process.on('SIGTERM', () => {
-      console.log('SIGTERM signal received: closing HTTP server');
-      server.close(() => {
-        console.log('HTTP server closed');
-        process.exit(0);
-      });
+      server.close(() => process.exit(0));
     });
-  })
-  .catch(err => {
-    console.error('❌ Database sync failed:', err.message);
+
+  } catch (err) {
+    console.error('❌ Startup failed:', err.message);
+    console.error('DB Host:', process.env.DB_HOST);
+    console.error('DB Port:', process.env.DB_PORT);
+    console.error('DB Name:', process.env.DB_NAME);
+    console.error('DB User:', process.env.DB_USER);
     process.exit(1);
-  });
+  }
+}
+
+startServer();
 
 module.exports = app;
